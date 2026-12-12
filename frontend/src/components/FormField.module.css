@@ -1,0 +1,15 @@
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--error);
+  font-size: 0.9375rem;
+}

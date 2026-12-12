@@ -1,0 +1,47 @@
+.page {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 56px 16px;
+  text-align: center;
+}
+
+.brand {
+  margin: 0;
+  font-size: 2.5rem;
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 8px 0 32px;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.card {
+  padding: 32px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  font-size: 2rem;
+}
+
+.error {
+  margin: 0 0 16px;
+  color: var(--error);
+}
+
+.submit {
+  width: 100%;
+}
+
+.note {
+  margin: 24px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}

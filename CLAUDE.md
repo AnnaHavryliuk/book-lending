@@ -23,7 +23,7 @@ running on mocked data. Backend, database and deployment come later.
 
 ## Domain
 - Book (title) vs Copy (physical item): a book can have many copies
-- Types: `Book`, `Author`, `Copy`, `Loan`, `Member`, `Reservation`
+- Types: `Book`, `Author`, `Copy`, `Loan`, `User`, `Reservation`
 - Roles: `member` and `librarian`
 - Copy status: available -> reserved -> borrowed -> overdue -> returned
 
@@ -37,7 +37,7 @@ running on mocked data. Backend, database and deployment come later.
   components never know whether data is fake or real
 - Auth is mocked for now: hard-coded users, auth Context, `ProtectedRoute` guard.
   No real passwords or tokens in the frontend
-- Plain CSS; no state-management or data-fetching libraries yet (hooks + Context)
+- Plain CSS with CSS Modules (`Component.module.css`); global tokens and base styles in `src/index.css`; no state-management or data-fetching libraries yet (hooks + Context)
 - Keep structure simple; move to feature folders only when a folder gets crowded
 - Never commit secrets; `.env` is gitignored, use `.env.example`
 
