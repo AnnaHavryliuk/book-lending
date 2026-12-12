@@ -1,14 +1,14 @@
 import { NavLink } from 'react-router';
 import { useAuth } from '../auth/useAuth';
 import type { Role } from '../types';
-import styles from './Header.module.css';
+import styles from './TopBar.module.css';
 
 const navByRole: Record<Role, { to: string; label: string }[]> = {
   member: [{ to: '/', label: 'Catalog' }, { to: '/loans', label: 'My loans' }],
   librarian: [{ to: '/', label: 'Catalog' }],
 };
 
-export function Header() {
+export function TopBar() {
   const { user, logout } = useAuth();
   if (!user) return null;
 

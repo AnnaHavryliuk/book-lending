@@ -44,7 +44,10 @@ export function LoginPage() {
           autoComplete="username"
           placeholder="you@example.com"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={e => {
+            setEmail(e.target.value);
+            setError(null);
+          }}
           required
         />
         <FormField
@@ -53,7 +56,10 @@ export function LoginPage() {
           autoComplete="current-password"
           placeholder="Your password"
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={e => {
+            setPassword(e.target.value);
+            setError(null);
+          }}
           required
         />
 

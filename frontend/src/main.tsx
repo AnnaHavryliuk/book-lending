@@ -7,7 +7,7 @@ import { AuthProvider } from './auth/AuthProvider';
 import { ProtectedRoute } from './auth/ProtectedRoute';
 import { LoginPage } from './auth/LoginPage';
 import { AppLayout } from './layout/AppLayout';
-import App from './App';
+import { CatalogPage } from './catalog/CatalogPage';
 
 const router = createBrowserRouter([
   { path: '/login', Component: LoginPage },
@@ -17,7 +17,7 @@ const router = createBrowserRouter([
       {
         Component: AppLayout,
         children: [
-          { path: '/', Component: App },
+          { path: '/', Component: CatalogPage },
         ]
       },
     ],

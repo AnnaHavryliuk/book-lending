@@ -43,4 +43,15 @@ describe('LoginPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email or password');
     expect(mockedLogin).toHaveBeenCalledWith('member01@example.com', 'wrong');
   });
+
+  it('hides the error message when the user edits a field', async () => {
+    mockedLogin.mockRejectedValue(new Error('Invalid email or password'));
+    renderLoginPage();
+    await fillAndSubmit('member01@example.com', 'wrong');
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText('Password'), 'x');
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
 });

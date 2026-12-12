@@ -1,11 +1,13 @@
 import { Outlet } from 'react-router';
-import { Header } from './Header';
+import { TopBar } from './TopBar';
 
 export function AppLayout() {
   return (
     <>
-      <Header />
-      <Outlet />
+      <TopBar />
+      <main>
+        <Outlet />
+      </main>
     </>
   );
 }
