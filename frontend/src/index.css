@@ -69,3 +69,15 @@ input[aria-invalid='true'] {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.btn-secondary {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}

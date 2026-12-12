@@ -3,17 +3,23 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import './index.css';
-import App from './App.tsx';
 import { AuthProvider } from './auth/AuthProvider';
-import { LoginPage } from './auth/LoginPage';
 import { ProtectedRoute } from './auth/ProtectedRoute';
+import { LoginPage } from './auth/LoginPage';
+import { AppLayout } from './layout/AppLayout';
+import App from './App';
 
 const router = createBrowserRouter([
   { path: '/login', Component: LoginPage },
   {
     Component: ProtectedRoute,
     children: [
-      { path: '/', Component: App },
+      {
+        Component: AppLayout,
+        children: [
+          { path: '/', Component: App },
+        ]
+      },
     ],
   },
 ]);
