@@ -25,7 +25,7 @@ running on mocked data. Backend, database and deployment come later.
 - Book (title) vs Copy (physical item): a book can have many copies
 - Types: `Book`, `Author`, `Copy`, `Loan`, `User`, `Reservation`
 - Roles: `member` and `librarian`
-- Copy status: available -> reserved -> borrowed -> overdue -> returned
+- Copy status: `available` or `borrowed` only. "Returned" is an event on a Loan (`returnedAt`), after which the copy is `available` again. "Overdue" is derived (borrowed and due date in the past), never stored. A reservation is a request for a Book (a queue of users), not a Copy state
 
 ## Design
 - UI design reference: `docs/design.md` (screens, colors, status pill styles, suggested components). Follow it when building screens.

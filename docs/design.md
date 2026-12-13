@@ -27,8 +27,8 @@ Fluid pages (design width 1280px). Header on every screen: brand "Book Lending",
 ## Screens
 ### Member
 1. **Login**: centered card, email and password fields, Sign in button, note that the demo uses two hard-coded accounts (member, librarian).
-2. **Catalog (member)**: title, search input, genre select, "Available only" checkbox, responsive grid of book cards (coloured cover with initial, title, author and genre, availability pill such as "2 of 3 copies available"). Each card has a full-width action button at the bottom: **Borrow** (green fill) when at least one copy is available, **Reserve** (green outline) when none is. The cover and title area links to the matching book details screen.
-3. **Book details (member), two states:**
+2. **Catalog (member)**: title, search input, genre select, "Available only" checkbox, responsive grid of book cards (coloured cover with initial, title, author and genre, availability pill such as "2 of 3 copies available"). Each card has a full-width action button at the bottom: **Borrow** (green fill) when at least one copy is available, **Reserve** (green outline) when none is. The cover and title area links to the matching book details screen. The ISBN is not shown on cards.
+3. **Book details (member), two states.** Both show the cover, title, author and genre, and a small muted ISBN line (shown only when the book has an ISBN):
    - **No copy available** (example: Dune, 0 of 2): amber availability pill, **Reserve this book** button, copies table with all copies borrowed and their due dates, reservations in the queue.
    - **Copy available** (example: The Hobbit, 1 of 2): green availability pill, **Borrow this book** button, copies table showing one Available copy (no due date) and one Borrowed copy, no reservations in the queue.
 4. **My loans**: table of current loans (book, borrowed, due back, status pill including overdue), and a Reservations list with queue position and Cancel reservation button.
@@ -36,8 +36,8 @@ Fluid pages (design width 1280px). Header on every screen: brand "Book Lending",
 ### Librarian
 The librarian uses the same Catalog and Book details screens with extra controls shown only for the librarian role (no separate "manage books" screen).
 5. **Catalog (librarian)**: same as the member catalog, but the cards have Edit and Delete buttons instead of Borrow/Reserve, and there is an "Add a book" button next to the title. The cover and title area links to the librarian book details.
-6. **Book details (librarian)**: same layout as the member version, but with Edit book and Delete book buttons instead of Reserve or Borrow, and an extra "Borrowed by" column in the copies table. Shows a note that a book with copies on loan can't be deleted. (Only the no-copy-available example is drawn.)
-7. **Add a book** (separate page): empty form: title, author, genre, number of copies, ISBN, description, Save book and Cancel. Back link to the catalog.
+6. **Book details (librarian)**: same layout as the member version (including the ISBN line), but with Edit book and Delete book buttons instead of Reserve or Borrow, and an extra "Borrowed by" column in the copies table. Shows a note that a book with copies on loan can't be deleted. (Only the no-copy-available example is drawn.)
+7. **Add a book** (separate page): empty form: title, author, genre, number of copies, ISBN (optional), description, Save book and Cancel. Back link to the catalog.
 8. **Edit book** (separate page): same form prefilled, with an inline validation error on ISBN ("ISBN must have 13 digits."), Save changes, Cancel, and a Delete book button.
 9. **Delete confirmation** (modal dialog): "Delete this book?", states that the book and its copies are removed and it cannot be undone, and that a book with active loans or reservations can't be deleted. Cancel and red Delete book buttons.
 
@@ -73,7 +73,11 @@ Member: Login -> Catalog -> Borrow or Reserve (from the card, or from Book detai
 Librarian: Login -> Catalog -> Add a book -> Save returns to Catalog; Catalog or Book details -> Edit -> Save changes or Delete -> confirm -> back to Catalog.
 
 ## Notes and assumptions
-- Domain model: Book (title) vs Copy (physical item); copy status: available, reserved, borrowed, overdue, returned.
+- Domain model: Book (title) vs Copy (physical item). Copy status is `available` or `borrowed` only.
+  - "Returned" is not a status: returning a copy sets `returnedAt` on its Loan and the copy becomes `available`.
+  - "Overdue" is derived, not stored: a copy or loan is overdue when it is borrowed and its due date is in the past. It maps to the red pill.
+  - A reservation belongs to a Book (a queue of users), not to a Copy. A "held" copy state may be added later if the reservation rules need it.
+- ISBN is optional: validate its format (13 digits) only when it is filled in, so older or local books can be added without one. It is shown on the Book details screens only, and the line is hidden when empty.
 - Loan period and reservation rules are not decided yet; the mockup shows dates only as examples.
 - Rule shown in the design: a book with active loans or reservations can't be deleted. Confirm or change this when designing the backend.
 - Hiding librarian controls in the UI is not security: the backend must reject add, edit and delete from non-librarians.

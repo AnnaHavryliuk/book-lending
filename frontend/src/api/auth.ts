@@ -16,6 +16,7 @@ const accounts: UserAccount[] = [
 export async function login(email: string, password: string): Promise<User> {
   const foundAccount = accounts.find(account => account.email === email);
   if (foundAccount?.password === password) {
+    await new Promise((resolve) => setTimeout(resolve, 300));
     return  {
       id: foundAccount.id,
       email: foundAccount.email,
