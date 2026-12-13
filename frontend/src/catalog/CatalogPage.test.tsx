@@ -103,19 +103,19 @@ describe('CatalogPage', () => {
   it('asks for the page from the URL', async () => {
     mockedGetBooks.mockResolvedValue({ items: [makeBook(9)], total: 20 });
     await renderCatalog(member, '/?page=2');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 2, limit: 8, search: '' });
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 2, limit: 8, search: '', availableOnly: false });
   });
 
   it('falls back to page 1 for an invalid page in the URL', async () => {
     await renderCatalog(member, '/?page=abc');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '' });
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', availableOnly: false });
   });
 
   it('loads the next page when Next is clicked', async () => {
     mockedGetBooks.mockResolvedValue({ items: [makeBook(1)], total: 20 });
     await renderCatalog(member);
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, limit: 8, search: '' }));
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, limit: 8, search: '', availableOnly: false }));
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 
@@ -124,13 +124,59 @@ describe('CatalogPage', () => {
       page > 3 ? { items: [], total: 20 } : { items: [makeBook(page)], total: 20 },
     );
     await renderCatalog(member, '/?page=99');
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, limit: 8, search: '' }));
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, limit: 8, search: '', availableOnly: false }));
     expect(await screen.findByRole('heading', { name: 'Book 3' })).toBeInTheDocument();
     expect(screen.getByText('Showing 17-20 of 20 books')).toBeInTheDocument();
   });
 
   it('passes the search text from the URL to the API', async () => {
     await renderCatalog(member, '/?search=dune');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: 'dune' });
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: 'dune', availableOnly: false });
+  });
+
+  it('passes a known genre from the URL to the API', async () => {
+    await renderCatalog(member, '/?genre=Fantasy');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', genre: 'Fantasy', availableOnly: false });
+  });
+
+  it('ignores an unknown genre in the URL', async () => {
+    await renderCatalog(member, '/?genre=Nonsense');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', genre: undefined, availableOnly: false });
+  });
+
+  it('loads page 1 of the chosen genre and keeps the search', async () => {
+    await renderCatalog(member, '/?page=2&search=dune');
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Genre' }), 'Classic');
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 1, limit: 8, search: 'dune', genre: 'Classic', availableOnly: false }),
+    );
+  });
+
+  it('passes availableOnly from the URL to the API', async () => {
+    await renderCatalog(member, '/?availableOnly=true');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', availableOnly: true });
+    expect(screen.getByRole('checkbox', { name: 'Available only' })).toBeChecked();
+  });
+
+  it('loads page 1 with available books only when the checkbox is ticked, keeping the genre', async () => {
+    await renderCatalog(member, '/?page=2&genre=Classic');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Available only' }));
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({
+        page: 1,
+        limit: 8,
+        search: '',
+        genre: 'Classic',
+        availableOnly: true,
+      }),
+    );
+  });
+
+  it('removes availableOnly from the request when the checkbox is cleared', async () => {
+    await renderCatalog(member, '/?availableOnly=true');
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Available only' }));
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 1, limit: 8, search: '', availableOnly: false }),
+    );
   });
 });

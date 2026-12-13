@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { getBooks } from '../api/books';
 import { useAuth } from '../auth/useAuth';
-import type { BookQuery, BookSummary, PagedResult, Role } from '../types';
+import type { BookSummary, Genre, PagedResult, Role } from '../types';
 import { PageHeader } from '../components/PageHeader';
 import { Pagination } from '../components/Pagination';
 import { BookCard } from './BookCard';
 import styles from './CatalogPage.module.css';
-
-type CatalogQuery = Pick<BookQuery, 'page' | 'search'>;
+import { CatalogFilters } from './CatalogFilters';
+import { parseCatalogQuery, type CatalogQuery } from './catalogQuery';
 
 type BooksState =
   | { status: 'loading' }
@@ -21,18 +21,11 @@ const subtitleByRole: Record<Role, string> = {
 };
 const PAGE_SIZE = 8;
 
-function parsePage(value: string | null): number {
-  const page = Number(value);
-  return Number.isInteger(page) && page >= 1 ? page : 1;
-}
-
 export function CatalogPage() {
   const { user } = useAuth();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = parsePage(searchParams.get('page'));
-  const search = searchParams.get('search') ?? '';
-  const query = useMemo<CatalogQuery>(() => ({ page, search }), [page, search]);
+  const query = useMemo(() => parseCatalogQuery(searchParams), [searchParams]);
 
   const [fetched, setFetched] = useState<BooksState>({ status: 'loading' });
   const isStale = fetched.status !== 'loading' && fetched.query !== query;
@@ -73,15 +66,45 @@ export function CatalogPage() {
       <button type="button" className="btn-primary">Add a book</button>
     ) : null;
 
+  function updateParams(changes: Record<string, string | null>, options?: { replace?: boolean }) {
+    setSearchParams((prev) => {
+      const params = new URLSearchParams(prev);
+      for (const [key, value] of Object.entries(changes)) {
+        if (value) params.set(key, value);
+        else params.delete(key);
+      }
+      return params;
+    }, options);
+  }
+
   function handlePageChange(next: number) {
-    const params = new URLSearchParams(searchParams);
-    params.set('page', String(next));
-    setSearchParams(params);
+    updateParams({ page: String(next) });
+  }
+
+  function handleSearchChange(next: string) {
+    updateParams({ search: next, page: null }, { replace: true });
+  }
+
+  function handleGenreChange(next: Genre | undefined) {
+    updateParams({ genre: next ?? null, page: null });
+  }
+
+  function handleAvailableOnlyChange(next: boolean) {
+    updateParams({ availableOnly: next ? 'true' : null, page: null });
   }
 
   return (
     <div className={styles.page}>
       <PageHeader title="Catalog" subtitle={subtitleByRole[user.role]} actions={addBookButton} />
+
+      <CatalogFilters
+        search={query.search}
+        onSearchChange={handleSearchChange}
+        genre={query.genre}
+        onGenreChange={handleGenreChange}
+        availableOnly={query.availableOnly}
+        onAvailableOnlyChange={handleAvailableOnlyChange}
+      />
 
       {books.status === 'loading' && <p role="status">Loading books…</p>}
       {books.status === 'error' && <p role="alert">Could not load the books. Please try again.</p>}
@@ -97,7 +120,7 @@ export function CatalogPage() {
           {books.result.total > 0 && (
             <Pagination
               label="books"
-              page={page}
+              page={query.page}
               pageSize={PAGE_SIZE}
               total={books.result.total}
               onPageChange={handlePageChange}

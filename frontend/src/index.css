@@ -32,7 +32,8 @@ h3 {
   font-family: var(--font-heading);
 }
 
-input {
+input,
+select {
   width: 100%;
   min-height: 44px;
   padding: 0 14px;
@@ -44,6 +45,7 @@ input {
 }
 
 input:focus-visible,
+select:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

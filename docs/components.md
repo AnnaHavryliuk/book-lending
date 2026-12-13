@@ -5,7 +5,7 @@ Guidance for building React components. The screens and behavior are in `docs/de
 Keep the component count small; extract a component when the same markup or logic is needed a second time.
 
 ## Not built yet
-- `CatalogFilters`: search input, genre select and "Available only" checkbox on the catalog. Controlled by the URL query string; `CatalogPage` owns the state and passes values and a change callback.
+- No-results view on the catalog: a message "No books match ..." and a "Clear search and filters" button, with no pagination (see `design.md`). Shown when the request succeeds with `total` 0. The button removes `search`, `genre`, `availableOnly` and `page` from the URL in one `updateParams` call. `CatalogFilters` keeps the typed search text in its own state, so after clearing, remount it with a `key` (or it keeps showing the old text). Start as a small block inside `CatalogPage`; extract a component only if it is needed elsewhere (for example on My loans).
 - `CopiesTable`: the copies of one book on the Book details screen (copy, status, due back). It takes a `showBorrower` prop that the page sets for librarians, which adds the "Borrowed by" column, and an optional `onReturn` callback that adds the "Mark returned" button per borrowed copy. It stays a plain display component with no role check inside.
 - `LoansTable`: a member's loans on My loans (book, borrowed, due back, status). Kept separate from `CopiesTable` because it shows different data (`Loan` rows, not `Copy` rows). If the table markup starts to repeat, extract a small shared wrapper; don't build a generic `DataTable` until a third table appears.
 - `BookForm`: shared by the Add and Edit pages. Uses `FormField`.

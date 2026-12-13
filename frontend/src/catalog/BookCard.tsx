@@ -5,11 +5,7 @@ import { StatusPill } from '../components/StatusPill';
 import { BookActions } from './BookActions';
 import styles from './BookCard.module.css';
 
-export interface BookCardProps {
-  book: BookSummary;
-}
-
-export function BookCard({ book }: BookCardProps) {
+export function BookCard({ book }: { book: BookSummary }) {
   const pillLabel = `${book.availableCopies} of ${book.totalCopies} copies available`;
   const hasAvailableCopies = book.availableCopies > 0;
 

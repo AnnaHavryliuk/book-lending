@@ -4,6 +4,10 @@ import type { BookCopy } from './book-copy';
 export const GENRES = ['Classic', 'Science fiction', 'Fantasy', 'Non-fiction'] as const;
 export type Genre = (typeof GENRES)[number];
 
+export function isGenre(value: string): value is Genre {
+  return (GENRES as readonly string[]).includes(value);
+}
+
 export interface BookSummary {
   id: string;
   title: string;
