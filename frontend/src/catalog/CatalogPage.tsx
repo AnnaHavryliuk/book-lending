@@ -1,20 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { getBooks } from '../api/books';
 import { useAuth } from '../auth/useAuth';
-import type { BookSummary, PagedResult, Role } from '../types';
+import type { BookQuery, BookSummary, PagedResult, Role } from '../types';
 import { PageHeader } from '../components/PageHeader';
 import { Pagination } from '../components/Pagination';
 import { BookCard } from './BookCard';
 import styles from './CatalogPage.module.css';
 
+type CatalogQuery = Pick<BookQuery, 'page' | 'search'>;
+
 type BooksState =
   | { status: 'loading' }
-  | { status: 'error'; page: number }
-  | { status: 'success'; page: number; result: PagedResult<BookSummary> };
+  | { status: 'error'; query: CatalogQuery }
+  | { status: 'success'; query: CatalogQuery; result: PagedResult<BookSummary> };
 
 const subtitleByRole: Record<Role, string> = {
-  member: 'Find a book and borrow or reserve it.',
+  member: 'Find a book and borrow it.',
   librarian: 'As a librarian you can add, edit and delete books.',
 };
 const PAGE_SIZE = 8;
@@ -29,16 +31,19 @@ export function CatalogPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parsePage(searchParams.get('page'));
+  const search = searchParams.get('search') ?? '';
+  const query = useMemo<CatalogQuery>(() => ({ page, search }), [page, search]);
 
   const [fetched, setFetched] = useState<BooksState>({ status: 'loading' });
-  const books: BooksState = fetched.status !== 'loading' && fetched.page !== page ? { status: 'loading' } : fetched;
+  const isStale = fetched.status !== 'loading' && fetched.query !== query;
+  const books: BooksState = isStale ? { status: 'loading' } : fetched;
   useEffect(() => {
     let ignore = false;
-    getBooks({ page, pageSize: PAGE_SIZE })
+    getBooks({ ...query, limit: PAGE_SIZE })
       .then((result) => {
         if (ignore) return;
         const lastPage = Math.ceil(result.total / PAGE_SIZE);
-        if (result.total > 0 && page > lastPage) {
+        if (result.total > 0 && query.page > lastPage) {
           setSearchParams(
             (prev) => {
               const params = new URLSearchParams(prev);
@@ -49,15 +54,15 @@ export function CatalogPage() {
           );
           return;
         }
-        setFetched({ status: 'success', page, result });
+        setFetched({ status: 'success', query, result });
       })
       .catch(() => {
-        if (!ignore) setFetched({ status: 'error', page });
+        if (!ignore) setFetched({ status: 'error', query });
       });
     return () => {
       ignore = true;
     };
-  }, [page, setSearchParams]);
+  }, [query, setSearchParams]);
 
   if (!user) {
     return null;

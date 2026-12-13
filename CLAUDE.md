@@ -12,7 +12,8 @@ running on mocked data. Backend, database and deployment come later.
 
 ## Repo layout
 - `frontend/` - React app
-- `backend/`, `infra/`, `docs/` - added in later weeks
+- `docs/` - `design.md` (screens and behavior), `components.md` (what is still to build)
+- `backend/`, `infra/` - added in later weeks
 
 ## Commands (run inside `frontend/`)
 - `pnpm install` - install dependencies
@@ -23,12 +24,13 @@ running on mocked data. Backend, database and deployment come later.
 
 ## Domain
 - Book (title) vs Copy (physical item): a book can have many copies
-- Types: `Book`, `Author`, `Copy`, `Loan`, `User`, `Reservation`
+- Types: `Book`, `Author`, `Copy`, `Loan`, `User`
 - Roles: `member` and `librarian`
-- Copy status: `available` or `borrowed` only. "Returned" is an event on a Loan (`returnedAt`), after which the copy is `available` again. "Overdue" is derived (borrowed and due date in the past), never stored. A reservation is a request for a Book (a queue of users), not a Copy state
+- Copy status: `available` or `borrowed` only. "Returned" is an event on a Loan (`returnedAt`), not a status. "Overdue" is derived, never stored. Full rules in `docs/design.md` (Business rules). Reservations are out of scope for now
 
 ## Design
-- UI design reference: `docs/design.md` (screens, colors, status pill styles, suggested components). Follow it when building screens.
+- UI design reference: `docs/design.md` (screens, colors, status pill styles, behavior). Follow it when building screens.
+- Components still to build and reuse notes: `docs/components.md`
 - The design is a visual mockup only. Data is sample data, and loan rules are not decided yet.
 
 ## Conventions
@@ -49,5 +51,5 @@ running on mocked data. Backend, database and deployment come later.
 - Act as a tutor and reviewer. Prefer hints, explanations and code review over
   writing whole features for me. Write full code only when I ask.
 - Review my changes before each commit and point out problems.
-- Keep a short list of what you flagged so I can log what I fixed.
+- At the end of each review, list what you flagged in the chat, so I can log what I fixed.
 - Keep scope small: no payments, file uploads or real-time features.

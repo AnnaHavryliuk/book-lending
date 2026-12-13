@@ -19,12 +19,12 @@ describe('BookActions', () => {
   it('shows only Borrow to a member when a copy is available', () => {
     renderActions(member, true);
     expect(screen.getByRole('button', { name: 'Borrow' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Reserve' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Unavailable' })).not.toBeInTheDocument();
   });
 
-  it('shows only Reserve to a member when no copy is available', () => {
+  it('shows only a disabled Unavailable button to a member when no copy is available', () => {
     renderActions(member, false);
-    expect(screen.getByRole('button', { name: 'Reserve' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
     expect(screen.queryByRole('button', { name: 'Borrow' })).not.toBeInTheDocument();
   });
 
@@ -33,7 +33,7 @@ describe('BookActions', () => {
     expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Borrow' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Reserve' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Unavailable' })).not.toBeInTheDocument();
   });
 
   it('renders nothing when nobody is signed in', () => {

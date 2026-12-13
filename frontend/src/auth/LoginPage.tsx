@@ -33,7 +33,7 @@ export function LoginPage() {
   return (
     <main className={styles.page}>
       <h1 className={styles.brand}>Book Lending</h1>
-      <p className={styles.tagline}>Sign in to borrow, reserve and manage books.</p>
+      <p className={styles.tagline}>Sign in to borrow and manage books.</p>
 
       <form className={styles.card} onSubmit={handleSubmit} noValidate>
         <h2>Sign in</h2>

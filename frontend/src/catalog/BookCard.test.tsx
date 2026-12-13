@@ -50,13 +50,13 @@ describe('BookCard', () => {
     expect(screen.getByText('0 of 2 copies available')).toBeInTheDocument();
   });
 
-  it('offers a member Borrow or Reserve depending on availability', () => {
+  it('offers a member Borrow or a disabled Unavailable button depending on availability', () => {
     const { unmount } = renderCard(available);
     expect(screen.getByRole('button', { name: 'Borrow' })).toBeInTheDocument();
     unmount();
 
     renderCard(unavailable);
-    expect(screen.getByRole('button', { name: 'Reserve' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
   });
 
   it('offers a librarian Edit and Delete', () => {

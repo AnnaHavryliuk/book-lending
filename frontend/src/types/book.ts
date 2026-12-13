@@ -15,8 +15,8 @@ export interface BookSummary {
 
 export interface BookQuery {
   page: number;
-  pageSize: number;
-  q?: string;
+  limit: number;
+  search?: string;
   genre?: Genre;
   availableOnly?: boolean;
 }

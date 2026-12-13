@@ -47,7 +47,7 @@ describe('CatalogPage', () => {
   it('shows the member subtitle and no Add a book button for a member', async () => {
     await renderCatalog(member);
     expect(screen.getByRole('heading', { name: 'Catalog' })).toBeInTheDocument();
-    expect(screen.getByText('Find a book and borrow or reserve it.')).toBeInTheDocument();
+    expect(screen.getByText('Find a book and borrow it.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Add a book' })).not.toBeInTheDocument();
   });
 
@@ -103,19 +103,19 @@ describe('CatalogPage', () => {
   it('asks for the page from the URL', async () => {
     mockedGetBooks.mockResolvedValue({ items: [makeBook(9)], total: 20 });
     await renderCatalog(member, '/?page=2');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 2, pageSize: 8 });
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 2, limit: 8, search: '' });
   });
 
   it('falls back to page 1 for an invalid page in the URL', async () => {
     await renderCatalog(member, '/?page=abc');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, pageSize: 8 });
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '' });
   });
 
   it('loads the next page when Next is clicked', async () => {
     mockedGetBooks.mockResolvedValue({ items: [makeBook(1)], total: 20 });
     await renderCatalog(member);
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, pageSize: 8 }));
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, limit: 8, search: '' }));
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 
@@ -124,8 +124,13 @@ describe('CatalogPage', () => {
       page > 3 ? { items: [], total: 20 } : { items: [makeBook(page)], total: 20 },
     );
     await renderCatalog(member, '/?page=99');
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, pageSize: 8 }));
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, limit: 8, search: '' }));
     expect(await screen.findByRole('heading', { name: 'Book 3' })).toBeInTheDocument();
     expect(screen.getByText('Showing 17-20 of 20 books')).toBeInTheDocument();
+  });
+
+  it('passes the search text from the URL to the API', async () => {
+    await renderCatalog(member, '/?search=dune');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: 'dune' });
   });
 });

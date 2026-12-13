@@ -175,13 +175,13 @@ function toSummary(book: BookRecord): BookSummary {
 export async function getBooks(query: BookQuery): Promise<PagedResult<BookSummary>> {
   await new Promise((resolve) => setTimeout(resolve, 300));
 
-  const search = query.q?.trim().toLowerCase();
+  const search = query.search?.trim().toLowerCase();
   const matching = books
     .map(toSummary)
     .filter((book) => !search || book.title.toLowerCase().includes(search) || book.author.name.toLowerCase().includes(search))
     .filter((book) => !query.genre || book.genre === query.genre)
     .filter((book) => !query.availableOnly || book.availableCopies > 0);
 
-  const start = (query.page - 1) * query.pageSize;
-  return { items: matching.slice(start, start + query.pageSize), total: matching.length };
+  const start = (query.page - 1) * query.limit;
+  return { items: matching.slice(start, start + query.limit), total: matching.length };
 }

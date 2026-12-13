@@ -20,5 +20,9 @@ export function BookActions({ hasAvailableCopies }: { hasAvailableCopies: boolea
     return (<button type="button" className={`btn-primary ${styles.button}`}>Borrow</button>);
   }
 
-  return (<button type="button" className={`btn-secondary ${styles.button}`}>Reserve</button>);
+  return (
+    <button type="button" className={`btn-secondary ${styles.button} ${styles.unavailable}`} disabled>
+      Unavailable
+    </button>
+  );
 }
