@@ -65,7 +65,7 @@ Keep the component count small; extract a component when the same markup or logi
 ## Implementation notes
 - **Clickable book card (stretched link pattern):** in `BookCard`, the book title is the real link (React Router `<Link to={`/books/${id}`}>`), so the link's accessible name is just the title. Stretch it over the whole card: the card has `position: relative`, and the link has a `::after` pseudo-element with `position: absolute; inset: 0`. The action buttons (Borrow, Reserve, Edit, Delete) get `position: relative; z-index: 1` so they sit above the overlay and receive their own clicks. Do not wrap the whole card in one `<a>`: buttons inside a link are invalid HTML and the screen reader would read the entire card as the link name. Put hover and focus styling on the card (for example `:focus-within`) so it is obvious the card is clickable. In the canvas mockup the cover and title area is one link as an approximation.
 - **Catalog pagination:**
-  - Server-side: the API takes a page and a page size and returns that slice plus the total count, for example `GET /books?page=2&pageSize=8&q=...&genre=...&available=true`. The frontend never loads the full list.
+  - Server-side: the API takes a page and a limit (items per page) and returns that slice plus the total count, for example `GET /books?page=2&limit=8&search=...&genre=...&available=true`. The frontend never loads the full list.
   - Keep the page, search text and filters in the URL query string (React Router `useSearchParams`) so Back, refresh and shared links work.
   - Reset to page 1 whenever the search or a filter changes.
   - Handle a page number beyond the last page (redirect to the last page or show the empty state) and an empty result.
@@ -73,7 +73,7 @@ Keep the component count small; extract a component when the same markup or logi
 
 ## Routes
 - `/login`
-- `/` catalog (members see Borrow/Reserve, librarians see Edit/Delete and Add); query string `?page=&q=&genre=&available=`
+- `/` catalog (members see Borrow/Reserve, librarians see Edit/Delete and Add); query string `?page=&search=&genre=&available=`
 - `/books/:id` book details (member: Borrow or Reserve; librarian: Edit / Delete)
 - `/loans` my loans (member)
 - `/books/new` add book (librarian only)
