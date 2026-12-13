@@ -4,6 +4,25 @@
   padding: 32px;
 }
 
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Lets the card fill the grid cell, so cards in a row have the same height */
+.item {
+  display: flex;
+}
+
+.item > * {
+  flex: 1;
+  min-width: 0;
+}
+
 @media (max-width: 640px) {
   .page {
     padding: 24px 16px;
