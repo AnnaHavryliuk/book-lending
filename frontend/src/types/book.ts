@@ -13,6 +13,14 @@ export interface BookSummary {
   availableCopies: number;
 }
 
+export interface BookQuery {
+  page: number;
+  pageSize: number;
+  q?: string;
+  genre?: Genre;
+  availableOnly?: boolean;
+}
+
 export interface BookDetails extends BookSummary {
   isbn?: string;
   description: string;

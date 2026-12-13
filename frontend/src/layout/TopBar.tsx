@@ -33,9 +33,9 @@ export function TopBar() {
       </div>
 
       <div className={styles.right}>
-        <span className={styles.user}>
+        <div className={styles.user}>
           {user.name} · <span className={styles.role}>{user.role}</span>
-        </span>
+        </div>
         <button type="button" className="btn-secondary" onClick={logout}>
           Log out
         </button>

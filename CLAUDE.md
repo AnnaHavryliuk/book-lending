@@ -40,6 +40,7 @@ running on mocked data. Backend, database and deployment come later.
 - Plain CSS with CSS Modules (`Component.module.css`); global tokens and base styles in `src/index.css`; no state-management or data-fetching libraries yet (hooks + Context)
 - Keep structure simple; move to feature folders only when a folder gets crowded
 - Never commit secrets; `.env` is gitignored, use `.env.example`
+- Before editing a file you may be changing, re-read it and make small edits. Don't overwrite whole files.
 
 ## How to work with me
 - I am learning React and come from Angular. Explain new concepts briefly and

@@ -81,3 +81,15 @@ input[aria-invalid='true'] {
   border-radius: 8px;
   cursor: pointer;
 }
+
+.btn-danger {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--error);
+  background: var(--surface);
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  cursor: pointer;
+}
