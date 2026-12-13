@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { getBooks } from '../api/books';
-import { PageHeader } from '../components/PageHeader';
 import { useAuth } from '../auth/useAuth';
 import type { BookSummary, PagedResult, Role } from '../types';
+import { PageHeader } from '../components/PageHeader';
+import { Pagination } from '../components/Pagination';
 import { BookCard } from './BookCard';
 import styles from './CatalogPage.module.css';
 
@@ -26,7 +27,7 @@ function parsePage(value: string | null): number {
 export function CatalogPage() {
   const { user } = useAuth();
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const page = parsePage(searchParams.get('page'));
 
   const [fetched, setFetched] = useState<BooksState>({ status: 'loading' });
@@ -35,7 +36,20 @@ export function CatalogPage() {
     let ignore = false;
     getBooks({ page, pageSize: PAGE_SIZE })
       .then((result) => {
-        if (!ignore) setFetched({ status: 'success', page, result });
+        if (ignore) return;
+        const lastPage = Math.ceil(result.total / PAGE_SIZE);
+        if (result.total > 0 && page > lastPage) {
+          setSearchParams(
+            (prev) => {
+              const params = new URLSearchParams(prev);
+              params.set('page', String(lastPage));
+              return params;
+            },
+            { replace: true },
+          );
+          return;
+        }
+        setFetched({ status: 'success', page, result });
       })
       .catch(() => {
         if (!ignore) setFetched({ status: 'error', page });
@@ -43,7 +57,7 @@ export function CatalogPage() {
     return () => {
       ignore = true;
     };
-  }, [page]);
+  }, [page, setSearchParams]);
 
   if (!user) {
     return null;
@@ -54,6 +68,12 @@ export function CatalogPage() {
       <button type="button" className="btn-primary">Add a book</button>
     ) : null;
 
+  function handlePageChange(next: number) {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(next));
+    setSearchParams(params);
+  }
+
   return (
     <div className={styles.page}>
       <PageHeader title="Catalog" subtitle={subtitleByRole[user.role]} actions={addBookButton} />
@@ -61,13 +81,24 @@ export function CatalogPage() {
       {books.status === 'loading' && <p role="status">Loading books…</p>}
       {books.status === 'error' && <p role="alert">Could not load the books. Please try again.</p>}
       {books.status === 'success' && (
-        <ul className={styles.grid}>
-          {books.result.items.map((book) => (
-            <li key={book.id} className={styles.item}>
-              <BookCard book={book} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className={styles.grid}>
+            {books.result.items.map((book) => (
+              <li key={book.id} className={styles.item}>
+                <BookCard book={book} />
+              </li>
+            ))}
+          </ul>
+          {books.result.total > 0 && (
+            <Pagination
+              label="books"
+              page={page}
+              pageSize={PAGE_SIZE}
+              total={books.result.total}
+              onPageChange={handlePageChange}
+            />
+          )}
+        </>
       )}
     </div>
   );

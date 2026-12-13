@@ -1,8 +1,9 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getBooks } from '../api/books';
-import type { User } from '../types';
+import type { BookSummary, User } from '../types';
 import { AuthContext } from '../auth/AuthContext';
 import { CatalogPage } from './CatalogPage';
 
@@ -14,10 +15,10 @@ const mockedGetBooks = vi.mocked(getBooks);
 const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
 const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Oksana Librarian', role: 'librarian' };
 
-async function renderCatalog(user: User | null) {
+async function renderCatalog(user: User | null, url = '/') {
   const view = render(
     <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <MemoryRouter>
+      <MemoryRouter initialEntries={[url]}>
         <CatalogPage />
       </MemoryRouter>
     </AuthContext>,
@@ -25,6 +26,17 @@ async function renderCatalog(user: User | null) {
   // Wait until loading is over, so no state update happens after the test ends.
   await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   return view;
+}
+
+function makeBook(n: number): BookSummary {
+  return {
+    id: `b${n}`,
+    title: `Book ${n}`,
+    author: { id: 'a1', name: 'Jane Austen' },
+    genre: 'Classic',
+    totalCopies: 2,
+    availableCopies: 1,
+  };
 }
 
 describe('CatalogPage', () => {
@@ -48,5 +60,72 @@ describe('CatalogPage', () => {
   it('renders nothing when nobody is signed in', async () => {
     const { container } = await renderCatalog(null);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it('shows a card for each book and the pagination', async () => {
+    mockedGetBooks.mockResolvedValue({ items: [makeBook(1), makeBook(2)], total: 20 });
+    await renderCatalog(member);
+    expect(screen.getByRole('heading', { name: 'Book 1' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Book 2' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument();
+  });
+
+  it('hides the pagination when there are no books', async () => {
+    await renderCatalog(member);
+    expect(screen.queryByRole('navigation', { name: 'Pagination' })).not.toBeInTheDocument();
+    expect(screen.queryByText('0')).not.toBeInTheDocument();
+  });
+
+  it('shows a loading message while the books load', () => {
+    mockedGetBooks.mockReturnValue(new Promise(() => {}));
+    render(
+      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
+        <MemoryRouter>
+          <CatalogPage />
+        </MemoryRouter>
+      </AuthContext>,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('Loading books');
+  });
+
+  it('shows an error when the books cannot be loaded', async () => {
+    mockedGetBooks.mockRejectedValue(new Error('boom'));
+    render(
+      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
+        <MemoryRouter>
+          <CatalogPage />
+        </MemoryRouter>
+      </AuthContext>,
+    );
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the books');
+  });
+
+  it('asks for the page from the URL', async () => {
+    mockedGetBooks.mockResolvedValue({ items: [makeBook(9)], total: 20 });
+    await renderCatalog(member, '/?page=2');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 2, pageSize: 8 });
+  });
+
+  it('falls back to page 1 for an invalid page in the URL', async () => {
+    await renderCatalog(member, '/?page=abc');
+    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, pageSize: 8 });
+  });
+
+  it('loads the next page when Next is clicked', async () => {
+    mockedGetBooks.mockResolvedValue({ items: [makeBook(1)], total: 20 });
+    await renderCatalog(member);
+    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, pageSize: 8 }));
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+  });
+
+  it('redirects to the last page when the page is past the end', async () => {
+    mockedGetBooks.mockImplementation(async ({ page }) =>
+      page > 3 ? { items: [], total: 20 } : { items: [makeBook(page)], total: 20 },
+    );
+    await renderCatalog(member, '/?page=99');
+    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, pageSize: 8 }));
+    expect(await screen.findByRole('heading', { name: 'Book 3' })).toBeInTheDocument();
+    expect(screen.getByText('Showing 17-20 of 20 books')).toBeInTheDocument();
   });
 });
