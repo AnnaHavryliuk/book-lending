@@ -25,6 +25,14 @@ export function CatalogFilters({
   const searchId = useId();
   const genreId = useId();
   const [text, setText] = useState(search);
+  // The URL can change without typing (the Catalog link, Back): then show the new value.
+  const [prevSearch, setPrevSearch] = useState(search);
+  if (search !== prevSearch) {
+    setPrevSearch(search);
+    if (search !== text) {
+      setText(search);
+    }
+  }
   const notifySearchChange = useDebouncedCallback(onSearchChange, SEARCH_DELAY_MS);
 
   return (

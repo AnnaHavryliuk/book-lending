@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { getMyLoans } from '../api/loans';
 import { useAuth } from '../auth/useAuth';
 import { PageHeader } from '../components/PageHeader';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import type { LoanSummary } from '../types';
 import { LoansTable } from './LoansTable';
 import styles from './MyLoansPage.module.css';
@@ -13,6 +14,7 @@ type LoansState =
   | { status: 'success'; loans: LoanSummary[]; loadedAt: Date };
 
 export function MyLoansPage() {
+  useDocumentTitle('My loans');
   const { user } = useAuth();
   const userId = user?.id;
 

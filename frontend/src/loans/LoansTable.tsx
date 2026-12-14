@@ -26,9 +26,11 @@ export function LoansTable({ loans, now }: LoansTableProps) {
             const status = getLoanStatus(loan.dueAt, now);
             return (
               <tr key={loan.id}>
-                <th scope="row" className={styles.book}>
-                  <span className={styles.title}>{loan.book.title}</span>
-                  <span className={styles.author}>{loan.book.author.name}</span>
+                <th scope="row" className={styles.bookCell}>
+                  <div className={styles.book}>
+                    <span className={styles.title}>{loan.book.title}</span>
+                    <span className={styles.author}>{loan.book.author.name}</span>
+                  </div>
                 </th>
                 <td>{formatDate(loan.borrowedAt)}</td>
                 <td>{formatDate(loan.dueAt)}</td>

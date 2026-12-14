@@ -5,6 +5,7 @@ import { useAuth } from '../auth/useAuth';
 import type { BookSummary, Genre, PagedResult, Role } from '../types';
 import { PageHeader } from '../components/PageHeader';
 import { Pagination } from '../components/Pagination';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { BookCard } from './BookCard';
 import styles from './CatalogPage.module.css';
 import { CatalogFilters } from './CatalogFilters';
@@ -22,6 +23,7 @@ const subtitleByRole: Record<Role, string> = {
 const PAGE_SIZE = 8;
 
 export function CatalogPage() {
+  useDocumentTitle('Catalog');
   const { user } = useAuth();
 
   const [searchParams, setSearchParams] = useSearchParams();

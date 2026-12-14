@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
+import { Link, MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getBooks } from '../api/books';
 import type { BookSummary, User } from '../types';
@@ -178,5 +178,32 @@ describe('CatalogPage', () => {
     await waitFor(() =>
       expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 1, limit: 8, search: '', availableOnly: false }),
     );
+  });
+
+  it('keeps what you type in the search box after the URL follows it', async () => {
+    await renderCatalog(member);
+    await userEvent.type(screen.getByRole('searchbox'), 'dune');
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 1, limit: 8, search: 'dune', availableOnly: false }),
+    );
+    expect(screen.getByRole('searchbox')).toHaveValue('dune');
+  });
+
+  it('clears the search box when the URL loses the search, for example via the Catalog link', async () => {
+    render(
+      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
+        <MemoryRouter initialEntries={['/?search=dune']}>
+          <Link to="/">Catalog link</Link>
+          <CatalogPage />
+        </MemoryRouter>
+      </AuthContext>,
+    );
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
+    expect(screen.getByRole('searchbox')).toHaveValue('dune');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Catalog link' }));
+
+    await waitFor(() => expect(screen.getByRole('searchbox')).toHaveValue(''));
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 });

@@ -1,10 +1,12 @@
 import { useState, type SubmitEvent } from 'react';
 import { Navigate, useLocation } from 'react-router';
 import { FormField } from '../components/FormField';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useAuth } from './useAuth';
 import styles from './LoginPage.module.css';
 
 export function LoginPage() {
+  useDocumentTitle('Sign in');
   const { user, login } = useAuth();
   const location = useLocation();
 
