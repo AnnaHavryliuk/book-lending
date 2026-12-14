@@ -1,29 +1,23 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router';
+import { screen } from '@testing-library/react';
+import { Route, Routes } from 'react-router';
 import { describe, expect, it } from 'vitest';
+import { librarian, member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { User } from '../types';
-import { AuthContext } from './AuthContext';
 import { ProtectedRoute } from './ProtectedRoute';
 
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Member', role: 'member' };
-const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Librarian', role: 'librarian' };
-
-// Provide the context value directly: no need to go through the login form.
 function renderAt(path: string, user: User | null) {
-  return render(
-    <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <MemoryRouter initialEntries={[path]}>
-        <Routes>
-          <Route path="/login" element={<div>Login page</div>} />
-          <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<div>Home page</div>} />
-          </Route>
-          <Route element={<ProtectedRoute role="librarian" />}>
-            <Route path="/manage" element={<div>Manage page</div>} />
-          </Route>
-        </Routes>
-      </MemoryRouter>
-    </AuthContext>,
+  return renderWithProviders(
+    <Routes>
+      <Route path="/login" element={<div>Login page</div>} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<div>Home page</div>} />
+      </Route>
+      <Route element={<ProtectedRoute role="librarian" />}>
+        <Route path="/manage" element={<div>Manage page</div>} />
+      </Route>
+    </Routes>,
+    { user, path },
   );
 }
 

@@ -18,7 +18,8 @@ running on mocked data. Backend, database and deployment come later.
 ## Commands (run inside `frontend/`)
 - `pnpm install` - install dependencies
 - `pnpm dev` - start dev server
-- `pnpm test` - run tests
+- `pnpm test` - run tests in watch mode
+- `pnpm test:run` - run tests once (for CI and pre-commit checks)
 - `pnpm lint` - run ESLint
 - `pnpm format` - format code with Prettier
 - `pnpm format:check` - check formatting without changing files

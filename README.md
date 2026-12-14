@@ -31,7 +31,8 @@ pnpm dev
 | Command | What it does |
 |---|---|
 | `pnpm dev` | Start the dev server |
-| `pnpm test` | Run the tests (Vitest and React Testing Library) |
+| `pnpm test` | Run the tests in watch mode (Vitest and React Testing Library) |
+| `pnpm test:run` | Run the tests once and exit |
 | `pnpm lint` | Run ESLint |
 | `pnpm format` | Format the code with Prettier |
 | `pnpm format:check` | Check formatting without changing files |

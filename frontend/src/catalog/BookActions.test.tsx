@@ -1,18 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { librarian, member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { User } from '../types';
-import { AuthContext } from '../auth/AuthContext';
 import { BookActions } from './BookActions';
 
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
-const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Oksana Librarian', role: 'librarian' };
-
 function renderActions(user: User | null, hasAvailableCopies: boolean) {
-  return render(
-    <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <BookActions hasAvailableCopies={hasAvailableCopies} />
-    </AuthContext>,
-  );
+  return renderWithProviders(<BookActions hasAvailableCopies={hasAvailableCopies} />, { user });
 }
 
 describe('BookActions', () => {

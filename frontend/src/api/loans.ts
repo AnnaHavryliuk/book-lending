@@ -1,5 +1,6 @@
 import type { IsoDateTime, LoanSummary } from '../types';
 import { findBookRef } from './books';
+import { delay } from './delay';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -33,6 +34,6 @@ function currentLoansFor(userId: string): LoanSummary[] {
 }
 
 export async function getMyLoans(userId: string): Promise<LoanSummary[]> {
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await delay();
   return currentLoansFor(userId).sort((a, b) => a.dueAt.localeCompare(b.dueAt));
 }

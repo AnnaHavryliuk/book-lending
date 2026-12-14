@@ -1,10 +1,11 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { Link, MemoryRouter } from 'react-router';
+import { Link } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getBooks } from '../api/books';
+import { librarian, member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { BookSummary, User } from '../types';
-import { AuthContext } from '../auth/AuthContext';
 import { CatalogPage } from './CatalogPage';
 
 // The page fetches books, so replace the API with a fake that returns an empty page.
@@ -12,17 +13,8 @@ vi.mock('../api/books');
 
 const mockedGetBooks = vi.mocked(getBooks);
 
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
-const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Oksana Librarian', role: 'librarian' };
-
 async function renderCatalog(user: User | null, url = '/') {
-  const view = render(
-    <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <MemoryRouter initialEntries={[url]}>
-        <CatalogPage />
-      </MemoryRouter>
-    </AuthContext>,
-  );
+  const view = renderWithProviders(<CatalogPage />, { user, path: url });
   // Wait until loading is over, so no state update happens after the test ends.
   await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   return view;
@@ -78,25 +70,13 @@ describe('CatalogPage', () => {
 
   it('shows a loading message while the books load', () => {
     mockedGetBooks.mockReturnValue(new Promise(() => {}));
-    render(
-      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
-        <MemoryRouter>
-          <CatalogPage />
-        </MemoryRouter>
-      </AuthContext>,
-    );
+    renderWithProviders(<CatalogPage />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading books');
   });
 
   it('shows an error when the books cannot be loaded', async () => {
     mockedGetBooks.mockRejectedValue(new Error('boom'));
-    render(
-      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
-        <MemoryRouter>
-          <CatalogPage />
-        </MemoryRouter>
-      </AuthContext>,
-    );
+    renderWithProviders(<CatalogPage />);
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load the books');
   });
 
@@ -212,13 +192,12 @@ describe('CatalogPage', () => {
   });
 
   it('clears the search box when the URL loses the search, for example via the Catalog link', async () => {
-    render(
-      <AuthContext value={{ user: member, login: async () => {}, logout: () => {} }}>
-        <MemoryRouter initialEntries={['/?search=dune']}>
-          <Link to="/">Catalog link</Link>
-          <CatalogPage />
-        </MemoryRouter>
-      </AuthContext>,
+    renderWithProviders(
+      <>
+        <Link to="/">Catalog link</Link>
+        <CatalogPage />
+      </>,
+      { path: '/?search=dune' },
     );
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
     expect(screen.getByRole('searchbox')).toHaveValue('dune');

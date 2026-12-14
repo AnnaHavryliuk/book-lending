@@ -26,7 +26,7 @@ Fluid pages (design width 1280px). Top bar on every screen: brand "Book Lending"
 
 ## Screens
 ### Member
-1. **Login**: centered card, email and password fields, Sign in button, note that the demo uses two hard-coded accounts (member, librarian).
+1. **Login**: centered card, email and password fields, Sign in button.
 2. **Catalog (member)**: title, search input, genre select, "Available only" checkbox, responsive grid of book cards (coloured cover with initial, title, author and genre, availability pill such as "2 of 3 copies available"), and pagination below the grid. Each card has a full-width action button at the bottom: **Borrow** (green fill) when at least one copy is available, or a disabled grey **Unavailable** button when none is. The cover and title area links to the matching book details screen. The ISBN is not shown on cards.
    - **Pagination:** "Showing 1-8 of 48 books" and a row with Previous (disabled on the first page), page numbers with the current page highlighted, an ellipsis, the last page, and Next. The mockup shows 8 books per page (2 rows of 4); the page size is a constant and can be changed.
    - **No results** (separate artboard): when the search or filters match nothing, a message "No books match ..." with a "Clear search and filters" button, and no pagination.

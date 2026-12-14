@@ -1,16 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { getMyLoans } from '../api/loans';
-import { AuthContext } from '../auth/AuthContext';
+import { member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { LoanSummary, User } from '../types';
 import { MyLoansPage } from './MyLoansPage';
 
 vi.mock('../api/loans');
 
 const mockedGetMyLoans = vi.mocked(getMyLoans);
-
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
 
 const loan: LoanSummary = {
   id: 'l1',
@@ -20,13 +18,7 @@ const loan: LoanSummary = {
 };
 
 function renderPage(user: User | null = member) {
-  return render(
-    <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <MemoryRouter>
-        <MyLoansPage />
-      </MemoryRouter>
-    </AuthContext>,
-  );
+  return renderWithProviders(<MyLoansPage />, { user });
 }
 
 describe('MyLoansPage', () => {

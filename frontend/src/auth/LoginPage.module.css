@@ -38,10 +38,3 @@
 .submit {
   width: 100%;
 }
-
-.note {
-  margin: 24px 0 0;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.9375rem;
-}

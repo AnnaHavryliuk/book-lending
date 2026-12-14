@@ -1,4 +1,5 @@
 import type { Author, BookCopy, BookDetails, BookQuery, BookRef, BookSummary, Genre, PagedResult } from '../types';
+import { delay } from './delay';
 
 const austen: Author = { id: 'a1', name: 'Jane Austen' };
 const herbert: Author = { id: 'a2', name: 'Frank Herbert' };
@@ -179,7 +180,7 @@ export function findBookRef(id: string): BookRef {
 }
 
 export async function getBooks(query: BookQuery): Promise<PagedResult<BookSummary>> {
-  await new Promise((resolve) => setTimeout(resolve, 300));
+  await delay();
 
   const search = query.search?.trim().toLowerCase();
   const matching = books

@@ -1,12 +1,9 @@
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router';
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { librarian, member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { BookSummary, User } from '../types';
-import { AuthContext } from '../auth/AuthContext';
 import { BookCard } from './BookCard';
-
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
-const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Oksana Librarian', role: 'librarian' };
 
 const available: BookSummary = {
   id: 'b1',
@@ -19,13 +16,7 @@ const available: BookSummary = {
 const unavailable: BookSummary = { ...available, id: 'b2', title: 'Dune', availableCopies: 0, totalCopies: 2 };
 
 function renderCard(book: BookSummary, user: User = member) {
-  return render(
-    <AuthContext value={{ user, login: async () => {}, logout: () => {} }}>
-      <MemoryRouter>
-        <BookCard book={book} />
-      </MemoryRouter>
-    </AuthContext>,
-  );
+  return renderWithProviders(<BookCard book={book} />, { user });
 }
 
 describe('BookCard', () => {

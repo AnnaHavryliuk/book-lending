@@ -1,22 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
+import { librarian, member } from '../test/fixtures';
+import { renderWithProviders } from '../test/renderWithProviders';
 import type { User } from '../types';
-import { AuthContext } from '../auth/AuthContext';
 import { TopBar } from './TopBar';
 
-const member: User = { id: 'm1', email: 'm@example.com', name: 'Anna Member', role: 'member' };
-const librarian: User = { id: 'l1', email: 'l@example.com', name: 'Oksana Librarian', role: 'librarian' };
-
 function renderTopBar(user: User | null, path = '/', logout = () => {}) {
-  return render(
-    <AuthContext value={{ user, login: async () => {}, logout }}>
-      <MemoryRouter initialEntries={[path]}>
-        <TopBar />
-      </MemoryRouter>
-    </AuthContext>,
-  );
+  return renderWithProviders(<TopBar />, { user, path, logout });
 }
 
 describe('TopBar', () => {
