@@ -42,6 +42,7 @@ running on mocked data. Backend, database and deployment come later.
 - Auth is mocked for now: hard-coded users, auth Context, `ProtectedRoute` guard.
   No real passwords or tokens in the frontend
 - Plain CSS with CSS Modules (`Component.module.css`); global tokens and base styles in `src/index.css`; no state-management or data-fetching libraries yet (hooks + Context)
+- File names: `PascalCase` for components (`BookCard.tsx`, `BookCard.module.css`, `BookCard.test.tsx`), `useThing.ts` for hooks, `camelCase` for everything else (`loanStatus.ts`, `bookCopy.ts`)
 - Keep structure simple; move to feature folders only when a folder gets crowded
 - Never commit secrets; `.env` is gitignored, use `.env.example`
 - Before editing a file you may be changing, re-read it and make small edits. Don't overwrite whole files.

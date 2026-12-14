@@ -1,5 +1,5 @@
 import type { Author } from './author';
-import type { BookCopy } from './book-copy';
+import type { BookCopy } from './bookCopy';
 
 export const GENRES = ['Classic', 'Science fiction', 'Fantasy', 'Non-fiction'] as const;
 export type Genre = (typeof GENRES)[number];
