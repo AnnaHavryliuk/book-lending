@@ -6,7 +6,7 @@ function colorFor(id: string): string {
   return COVER_COLORS[sum % COVER_COLORS.length];
 }
 
-export interface BookCoverProps {
+interface BookCoverProps {
   id: string;
   title: string;
 }

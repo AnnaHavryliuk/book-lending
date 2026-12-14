@@ -1,7 +1,7 @@
 import { getPageItems } from './getPageItems';
 import styles from './Pagination.module.css';
 
-export interface PaginationProps {
+interface PaginationProps {
   label: string;
   page: number;
   pageSize: number;

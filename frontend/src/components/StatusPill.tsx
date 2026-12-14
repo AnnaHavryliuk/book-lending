@@ -2,7 +2,7 @@ import styles from './StatusPill.module.css';
 
 export type StatusPillVariant = 'success' | 'warning' | 'danger';
 
-export interface StatusPillProps {
+interface StatusPillProps {
   label: string;
   variant: StatusPillVariant;
 }
