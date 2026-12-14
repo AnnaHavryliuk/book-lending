@@ -17,7 +17,9 @@ export function Pagination({ label, page, pageSize, total, onPageChange }: Pagin
   const pageItems = getPageItems(page, totalPages).map((pageItem, index) => {
     if (pageItem === 'ellipsis') {
       return (
-        <li key={`ellipsis-${index}`} className={styles.ellipsis} aria-hidden="true">…</li>
+        <li key={`ellipsis-${index}`} className={styles.ellipsis} aria-hidden="true">
+          …
+        </li>
       );
     }
 
@@ -29,7 +31,9 @@ export function Pagination({ label, page, pageSize, total, onPageChange }: Pagin
           className={`${isCurrent ? 'btn-primary' : 'btn-secondary'} ${styles.button}`}
           aria-current={isCurrent ? 'page' : undefined}
           aria-label={`Page ${pageItem}`}
-          onClick={() => { onPageChange(pageItem); }}
+          onClick={() => {
+            onPageChange(pageItem);
+          }}
         >
           {pageItem}
         </button>
@@ -46,7 +50,9 @@ export function Pagination({ label, page, pageSize, total, onPageChange }: Pagin
             type="button"
             className={`btn-secondary ${styles.button}`}
             disabled={page <= 1}
-            onClick={() => { onPageChange(page - 1); }}
+            onClick={() => {
+              onPageChange(page - 1);
+            }}
           >
             Previous
           </button>
@@ -57,7 +63,9 @@ export function Pagination({ label, page, pageSize, total, onPageChange }: Pagin
             type="button"
             className={`btn-secondary ${styles.button}`}
             disabled={page >= totalPages}
-            onClick={() => { onPageChange(page + 1); }}
+            onClick={() => {
+              onPageChange(page + 1);
+            }}
           >
             Next
           </button>

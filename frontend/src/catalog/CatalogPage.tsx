@@ -65,7 +65,9 @@ export function CatalogPage() {
 
   const addBookButton =
     user.role === 'librarian' ? (
-      <button type="button" className="btn-primary">Add a book</button>
+      <button type="button" className="btn-primary">
+        Add a book
+      </button>
     ) : null;
 
   function updateParams(changes: Record<string, string | null>, options?: { replace?: boolean }) {

@@ -23,7 +23,7 @@ const router = createBrowserRouter([
             element: <ProtectedRoute role="member" />,
             children: [{ path: '/loans', Component: MyLoansPage }],
           },
-        ]
+        ],
       },
     ],
   },
@@ -34,5 +34,5 @@ createRoot(document.getElementById('root')!).render(
     <AuthProvider>
       <RouterProvider router={router} />
     </AuthProvider>
-  </StrictMode>
+  </StrictMode>,
 );

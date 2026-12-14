@@ -33,6 +33,8 @@ pnpm dev
 | `pnpm dev` | Start the dev server |
 | `pnpm test` | Run the tests (Vitest and React Testing Library) |
 | `pnpm lint` | Run ESLint |
+| `pnpm format` | Format the code with Prettier |
+| `pnpm format:check` | Check formatting without changing files |
 | `pnpm build` | Type-check and make a production build |
 
 ## Demo accounts

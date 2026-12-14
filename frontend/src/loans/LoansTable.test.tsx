@@ -31,7 +31,9 @@ describe('LoansTable', () => {
   it('is a table with column headers', () => {
     render(<LoansTable loans={loans} now={now} />);
     const table = screen.getByRole('table', { name: 'Current loans' });
-    const headers = within(table).getAllByRole('columnheader').map((header) => header.textContent);
+    const headers = within(table)
+      .getAllByRole('columnheader')
+      .map((header) => header.textContent);
     expect(headers).toEqual(['Book', 'Borrowed', 'Due back', 'Status']);
   });
 

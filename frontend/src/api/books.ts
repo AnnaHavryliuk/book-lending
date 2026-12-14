@@ -184,7 +184,9 @@ export async function getBooks(query: BookQuery): Promise<PagedResult<BookSummar
   const search = query.search?.trim().toLowerCase();
   const matching = books
     .map(toSummary)
-    .filter((book) => !search || book.title.toLowerCase().includes(search) || book.author.name.toLowerCase().includes(search))
+    .filter(
+      (book) => !search || book.title.toLowerCase().includes(search) || book.author.name.toLowerCase().includes(search),
+    )
     .filter((book) => !query.genre || book.genre === query.genre)
     .filter((book) => !query.availableOnly || book.availableCopies > 0);
 

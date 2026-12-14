@@ -46,7 +46,7 @@ export function LoginPage() {
           autoComplete="username"
           placeholder="you@example.com"
           value={email}
-          onChange={e => {
+          onChange={(e) => {
             setEmail(e.target.value);
             setError(null);
           }}
@@ -58,7 +58,7 @@ export function LoginPage() {
           autoComplete="current-password"
           placeholder="Your password"
           value={password}
-          onChange={e => {
+          onChange={(e) => {
             setPassword(e.target.value);
             setError(null);
           }}

@@ -20,6 +20,8 @@ running on mocked data. Backend, database and deployment come later.
 - `pnpm dev` - start dev server
 - `pnpm test` - run tests
 - `pnpm lint` - run ESLint
+- `pnpm format` - format code with Prettier
+- `pnpm format:check` - check formatting without changing files
 - `pnpm build` - production build
 
 ## Domain

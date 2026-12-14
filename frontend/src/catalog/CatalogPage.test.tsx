@@ -115,7 +115,9 @@ describe('CatalogPage', () => {
     mockedGetBooks.mockResolvedValue({ items: [makeBook(1)], total: 20 });
     await renderCatalog(member);
     await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, limit: 8, search: '', availableOnly: false }));
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 2, limit: 8, search: '', availableOnly: false }),
+    );
     await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument());
   });
 
@@ -124,7 +126,9 @@ describe('CatalogPage', () => {
       page > 3 ? { items: [], total: 20 } : { items: [makeBook(page)], total: 20 },
     );
     await renderCatalog(member, '/?page=99');
-    await waitFor(() => expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, limit: 8, search: '', availableOnly: false }));
+    await waitFor(() =>
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 3, limit: 8, search: '', availableOnly: false }),
+    );
     expect(await screen.findByRole('heading', { name: 'Book 3' })).toBeInTheDocument();
     expect(screen.getByText('Showing 17-20 of 20 books')).toBeInTheDocument();
   });
@@ -136,19 +140,37 @@ describe('CatalogPage', () => {
 
   it('passes a known genre from the URL to the API', async () => {
     await renderCatalog(member, '/?genre=Fantasy');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', genre: 'Fantasy', availableOnly: false });
+    expect(mockedGetBooks).toHaveBeenCalledWith({
+      page: 1,
+      limit: 8,
+      search: '',
+      genre: 'Fantasy',
+      availableOnly: false,
+    });
   });
 
   it('ignores an unknown genre in the URL', async () => {
     await renderCatalog(member, '/?genre=Nonsense');
-    expect(mockedGetBooks).toHaveBeenCalledWith({ page: 1, limit: 8, search: '', genre: undefined, availableOnly: false });
+    expect(mockedGetBooks).toHaveBeenCalledWith({
+      page: 1,
+      limit: 8,
+      search: '',
+      genre: undefined,
+      availableOnly: false,
+    });
   });
 
   it('loads page 1 of the chosen genre and keeps the search', async () => {
     await renderCatalog(member, '/?page=2&search=dune');
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Genre' }), 'Classic');
     await waitFor(() =>
-      expect(mockedGetBooks).toHaveBeenLastCalledWith({ page: 1, limit: 8, search: 'dune', genre: 'Classic', availableOnly: false }),
+      expect(mockedGetBooks).toHaveBeenLastCalledWith({
+        page: 1,
+        limit: 8,
+        search: 'dune',
+        genre: 'Classic',
+        availableOnly: false,
+      }),
     );
   });
 

@@ -4,7 +4,10 @@ import type { Role } from '../types';
 import styles from './TopBar.module.css';
 
 const navByRole: Record<Role, { to: string; label: string }[]> = {
-  member: [{ to: '/', label: 'Catalog' }, { to: '/loans', label: 'My loans' }],
+  member: [
+    { to: '/', label: 'Catalog' },
+    { to: '/loans', label: 'My loans' },
+  ],
   librarian: [{ to: '/', label: 'Catalog' }],
 };
 
@@ -13,12 +16,7 @@ export function TopBar() {
   if (!user) return null;
 
   const links = navByRole[user.role].map((item) => (
-    <NavLink
-      key={item.to}
-      to={item.to}
-      className={({ isActive }) => isActive ? styles.active : styles.link}
-      end
-    >
+    <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? styles.active : styles.link)} end>
       {item.label}
     </NavLink>
   ));

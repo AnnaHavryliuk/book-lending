@@ -9,9 +9,7 @@ import { LoansTable } from './LoansTable';
 import styles from './MyLoansPage.module.css';
 
 type LoansState =
-  | { status: 'loading' }
-  | { status: 'error' }
-  | { status: 'success'; loans: LoanSummary[]; loadedAt: Date };
+  { status: 'loading' } | { status: 'error' } | { status: 'success'; loans: LoanSummary[]; loadedAt: Date };
 
 export function MyLoansPage() {
   useDocumentTitle('My loans');

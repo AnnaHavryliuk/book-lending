@@ -8,7 +8,5 @@ export interface StatusPillProps {
 }
 
 export function StatusPill({ label, variant }: StatusPillProps) {
-  return (
-    <span className={`${styles.pill} ${styles[variant]}`}>{label}</span>
-  );
+  return <span className={`${styles.pill} ${styles[variant]}`}>{label}</span>;
 }

@@ -10,14 +10,22 @@ export function BookActions({ hasAvailableCopies }: { hasAvailableCopies: boolea
   if (user.role === 'librarian') {
     return (
       <>
-        <button type="button" className={`btn-secondary ${styles.button}`}>Edit</button>
-        <button type="button" className={`btn-danger ${styles.button}`}>Delete</button>
+        <button type="button" className={`btn-secondary ${styles.button}`}>
+          Edit
+        </button>
+        <button type="button" className={`btn-danger ${styles.button}`}>
+          Delete
+        </button>
       </>
     );
   }
 
   if (hasAvailableCopies) {
-    return (<button type="button" className={`btn-primary ${styles.button}`}>Borrow</button>);
+    return (
+      <button type="button" className={`btn-primary ${styles.button}`}>
+        Borrow
+      </button>
+    );
   }
 
   return (

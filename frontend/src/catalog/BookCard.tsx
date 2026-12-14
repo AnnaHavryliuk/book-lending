@@ -14,9 +14,13 @@ export function BookCard({ book }: { book: BookSummary }) {
       <BookCover id={book.id} title={book.title} />
       <div className={styles.body}>
         <h2 className={styles.title}>
-          <Link to={`/books/${book.id}`} className={styles.link}>{book.title}</Link>
+          <Link to={`/books/${book.id}`} className={styles.link}>
+            {book.title}
+          </Link>
         </h2>
-        <div className={styles.meta}>{book.author.name} · {book.genre}</div>
+        <div className={styles.meta}>
+          {book.author.name} · {book.genre}
+        </div>
         <div className={styles.pill}>
           <StatusPill label={pillLabel} variant={hasAvailableCopies ? 'success' : 'warning'} />
         </div>

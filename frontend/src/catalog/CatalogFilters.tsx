@@ -36,46 +36,50 @@ export function CatalogFilters({
   const notifySearchChange = useDebouncedCallback(onSearchChange, SEARCH_DELAY_MS);
 
   return (
-  <div className={styles.filters}>
-    <div className={`${styles.field} ${styles.search}`}>
-      <label htmlFor={searchId}>Search</label>
-      <input
-        id={searchId}
-        type="search"
-        placeholder="Search by title or author"
-        value={text}
-        onChange={e => {
-          setText(e.target.value);
-          notifySearchChange(e.target.value);
-        }}
-      />
-    </div>
+    <div className={styles.filters}>
+      <div className={`${styles.field} ${styles.search}`}>
+        <label htmlFor={searchId}>Search</label>
+        <input
+          id={searchId}
+          type="search"
+          placeholder="Search by title or author"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            notifySearchChange(e.target.value);
+          }}
+        />
+      </div>
 
-    <div className={`${styles.field} ${styles.genre}`}>
-      <label htmlFor={genreId}>Genre</label>
-      <select
-        id={genreId}
-        value={genre ?? ''}
-        onChange={e => {
-          const value = e.target.value;
-          onGenreChange(isGenre(value) ? value : undefined);
-        }}
-      >
-        <option value="">All genres</option>
-        {GENRES.map((g) => (
-          <option key={g} value={g}>{g}</option>
-        ))}
-      </select>
-    </div>
+      <div className={`${styles.field} ${styles.genre}`}>
+        <label htmlFor={genreId}>Genre</label>
+        <select
+          id={genreId}
+          value={genre ?? ''}
+          onChange={(e) => {
+            const value = e.target.value;
+            onGenreChange(isGenre(value) ? value : undefined);
+          }}
+        >
+          <option value="">All genres</option>
+          {GENRES.map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+      </div>
 
-    <label className={styles.checkbox}>
-      <input
-        type="checkbox"
-        checked={availableOnly}
-        onChange={e => { onAvailableOnlyChange(e.target.checked); }}
-      />
-      Available only
-    </label>
-  </div>
+      <label className={styles.checkbox}>
+        <input
+          type="checkbox"
+          checked={availableOnly}
+          onChange={(e) => {
+            onAvailableOnlyChange(e.target.checked);
+          }}
+        />
+        Available only
+      </label>
+    </div>
   );
 }
