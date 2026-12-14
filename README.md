@@ -10,11 +10,11 @@ Working:
 - Login with two demo roles (member and librarian)
 - Catalog with book cards, search, genre filter, "Available only" filter and pagination
 - Role-aware actions on the cards (Borrow or Unavailable for members, Edit and Delete for librarians)
+- My loans (members only): a table of current loans with due dates and a status (due in N days, due today, overdue by N days)
 
 Next:
 - Catalog no-results view
 - Book details
-- My loans
 - Add, edit and delete a book
 
 The "Edit", "Delete", "Add a book" and "Borrow" buttons are in place but do nothing yet.
