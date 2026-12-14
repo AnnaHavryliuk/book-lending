@@ -1,4 +1,4 @@
-import type { Author, BookCopy, BookDetails, BookQuery, BookSummary, Genre, PagedResult } from '../types';
+import type { Author, BookCopy, BookDetails, BookQuery, BookRef, BookSummary, Genre, PagedResult } from '../types';
 
 const austen: Author = { id: 'a1', name: 'Jane Austen' };
 const herbert: Author = { id: 'a2', name: 'Frank Herbert' };
@@ -170,6 +170,12 @@ function toSummary(book: BookRecord): BookSummary {
     totalCopies: book.copies.length,
     availableCopies: book.copies.filter((copy) => copy.status === 'available').length,
   };
+}
+
+export function findBookRef(id: string): BookRef {
+  const book = books.find((record) => record.id === id);
+  if (!book) throw new Error(`Unknown book in the mock data: ${id}`);
+  return { id: book.id, title: book.title, author: book.author };
 }
 
 export async function getBooks(query: BookQuery): Promise<PagedResult<BookSummary>> {

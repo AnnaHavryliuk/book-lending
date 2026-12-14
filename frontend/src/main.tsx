@@ -8,6 +8,7 @@ import { ProtectedRoute } from './auth/ProtectedRoute';
 import { LoginPage } from './auth/LoginPage';
 import { AppLayout } from './layout/AppLayout';
 import { CatalogPage } from './catalog/CatalogPage';
+import { MyLoansPage } from './loans/MyLoansPage';
 
 const router = createBrowserRouter([
   { path: '/login', Component: LoginPage },
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
         Component: AppLayout,
         children: [
           { path: '/', Component: CatalogPage },
+          {
+            element: <ProtectedRoute role="member" />,
+            children: [{ path: '/loans', Component: MyLoansPage }],
+          },
         ]
       },
     ],

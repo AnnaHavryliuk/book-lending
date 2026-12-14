@@ -17,6 +17,8 @@ export interface BookSummary {
   availableCopies: number;
 }
 
+export type BookRef = Pick<BookSummary, 'id' | 'title' | 'author'>;
+
 export interface BookQuery {
   page: number;
   limit: number;
